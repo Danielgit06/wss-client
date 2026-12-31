@@ -1,0 +1,40 @@
+name: Publicar site WSS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Conferir e extrair os arquivos públicos
+        run: |
+          echo "3fc5b8c094bd613b10bd93bbac918e1d28dc79dd038f271c6739f866f8c56a4e  WSS-Site-Perf10.zip" | sha256sum -c -
+          mkdir -p public
+          unzip -q WSS-Site-Perf10.zip -d public
+          test -f public/index.html
+          test -f public/privacidade.html
+          touch public/.nojekyll
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
