@@ -23,9 +23,9 @@ jobs:
           persist-credentials: false
       - name: Conferir e extrair os arquivos públicos
         run: |
-          echo "d35402f685b05ae903ccd9a10c44381c6f393ec2123b89d7e3f33cc1b6f13e70  WSS-Site-Perf11.zip" | sha256sum -c -
+          echo "c560b3389380261160f566d3ce9a0ea67d77bb0da6c7ef9865a65d2b218c0213  WSS-Site-Perf11-InstallerFix.zip" | sha256sum -c -
           mkdir -p public
-          unzip -q WSS-Site-Perf11.zip -d public
+          unzip -q WSS-Site-Perf11-InstallerFix.zip -d public
           test -f public/index.html
           test -f public/privacidade.html
           touch public/.nojekyll
